@@ -1243,7 +1243,8 @@ def main():
                     help="结果写 round3_perf_<tag>.csv、产物写 out/perf_<tag>；"
                          "重测用 retest，避免污染主批 CSV")
     ap.add_argument("--timeout", type=int, default=3600, help="单个 case 超时秒")
-    ap.add_argument("--jobs", type=int, default=4, help="异常阶段并发数")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="异常阶段并发数（同一 EP 的多个场景共用一组 NPU 卡，必须串行=1）")
     ap.add_argument("--capacity", type=int, default=16384,
                     help="num_max_tokens_per_rank；E5 传 capacity+1 造超容量")
     ap.add_argument("--workspace-bytes", type=int, default=0,
