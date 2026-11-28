@@ -423,10 +423,13 @@ def main():
 
 
 if __name__ == "__main__":
+    # 只捕获真正的异常；sys.exit(main()) 抛出的 SystemExit(0) 是 BaseException，
+    # 不能被吞掉后误记为 error + exit 2（上一轮全阶段成功后就是这样被误报的）。
     try:
-        sys.exit(main())
-    except BaseException:
+        rc = main()
+    except Exception:
         err = traceback.format_exc()
         log("编排器异常:\n" + err)
         write_state("error", traceback=err[-2000:])
         sys.exit(2)
+    sys.exit(rc)

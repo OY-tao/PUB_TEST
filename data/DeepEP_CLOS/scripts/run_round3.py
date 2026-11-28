@@ -219,6 +219,7 @@ def env_prefix():
             "unset SHMEM_UID_SESSION_ID ASCEND_RT_VISIBLE_DEVICES && "
             "unset DEEPEP_CLOS_QP_PLANS && "
             "export PATH=/work/env/bin:$PATH && "
+            "export DEEPEP_REPO=" + REPO + " && "
             "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && "
             "export PYTHONPATH=" + pp + " && "
             "cd " + BENCH_DIR + " && ")
@@ -930,7 +931,12 @@ def stage_precision(args):
             futs = [pool.submit(run_prec_ep, ep, cs, apis, commit, out_root, csv_path, args)
                     for ep, cs in jobs]
             for f in futs:
-                f.result()
+                try:
+                    f.result()
+                except Exception as exc:
+                    # 单 EP 波次异常（如外部占卡）不应中断其它 EP；记录后继续，
+                    # 缺失的 EP 由 CSV 完整性核验发现，再单独补跑。
+                    print("[precision] 某 EP 波次异常: %s" % str(exc)[:200], flush=True)
     print("\n结果: %s" % csv_path)
     return 0
 
@@ -1001,10 +1007,12 @@ def stage_abnormal(args):
     eps = args.eps
     sids = args.scenarios
     jobs = []
+    port = PORTS["abnormal"] + 100        # 每 job 独立端口，避免同 EP 多并发抢同一 29900+ep
     for ep in eps:
         for api in args.api:
             for sid in sids:
-                jobs.append({"ep": ep, "api": api, "sid": sid})
+                jobs.append({"ep": ep, "api": api, "sid": sid, "port": port})
+                port += 1
     print("abnormal: %d 次执行（%s），commit=%s" % (
         len(jobs), ",".join("%s/%s" % (j["api"], j["sid"]) for j in jobs[:4]) + "…", commit))
 
@@ -1015,15 +1023,16 @@ def stage_abnormal(args):
             deploy(node_by_idx(i), worker, "abnormal_worker_v2.py")
 
     results = []
+    batch = time.strftime("%m%d%H%M%S")   # 每轮独立，避开 worker 的 out.mkdir(exist_ok=False)
 
     def one(job):
         ep, api, sid = job["ep"], job["api"], job["sid"]
         node = node_by_idx(EP_NODES_ACTIVE[ep][0])       # 异常场景沿用上轮的 EP8/EP16 单机
-        run_id = "abn_ep%d_%s_%s_r2" % (ep, api, sid)
+        run_id = "abn_ep%d_%s_%s_r2_%s" % (ep, api, sid, batch)
         out_root = "%s/out/abn/%s" % (STAGE, run_id)
         argv = ["python", "-m", "torch.distributed.run",
                 "--nnodes=1", "--nproc-per-node=%d" % ep, "--node-rank=0",
-                "--master-addr=127.0.0.1", "--master-port=%d" % (PORTS["abnormal"] + ep),
+                "--master-addr=127.0.0.1", "--master-port=%d" % job["port"],
                 "--max-restarts=0",
                 STAGE + "/abnormal_worker_v2.py",
                 "--ep=%d" % ep, "--api=" + api, "--output=" + out_root,

@@ -48,7 +48,11 @@ from stage_metrics import (
 )
 from bandwidth_multinode import PeerGroup, collection_manifest, content_identity, library_identity, safe_path
 
-REPO = Path(__file__).resolve().parents[2]
+# R3: 补丁部署到 STAGE(/work/round3/bench_v2_precision.py)，parents[2] 会是 /，
+# 导致 git_identity() 读 /tests/clos/common.py 崩溃（D 阶段每个 case 4s rc=1 全废）。
+# 由 env_prefix() 注入 DEEPEP_REPO 指向真实仓 /work/DeepEP_lueelu；未注入时保留
+# 原行为（C 阶段的 batch_worker 不走 launch()/git_identity()，不受影响）。
+REPO = Path(os.environ.get("DEEPEP_REPO") or str(Path(__file__).resolve().parents[2]))
 
 
 def arguments(argv=None, *, description=None):
