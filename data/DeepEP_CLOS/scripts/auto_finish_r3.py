@@ -255,6 +255,18 @@ def csv_variants(path, col="run_id"):
         return 0
 
 
+def csv_passed(path, ok_col, ok_values):
+    """按判据列统计合格行数——不能只数行数（首轮 D 300 行全 failed_runtime
+    却因 >=200 被误判已完成）。返回 (合格数, 总行数)。"""
+    if not path.exists():
+        return 0, 0
+    try:
+        rows = list(csv.DictReader(open(path)))
+        return sum(1 for r in rows if r.get(ok_col) in ok_values), len(rows)
+    except Exception:
+        return 0, 0
+
+
 # --------------------------------------------------------------------------- #
 # 主流程
 # --------------------------------------------------------------------------- #
@@ -356,12 +368,16 @@ def main():
     # 2. D 精度 200
     write_state("D_precision")
     dp = DATA / "round3_precision.csv"
-    if csv_variants(dp) >= 200:
-        log("D 已达标，跳过")
+    d_ok, d_total = csv_passed(dp, "state", {"passed"})
+    if d_ok >= 400:                       # 200 例 × 2 API，全部 state=passed
+        log("D 已达标（%d 行 passed），跳过" % d_ok)
     else:
+        if d_total:
+            dp.unlink()                   # 清掉含 failed_runtime 的废结果再重跑
+            log("D 现有 %d 行仅 %d passed，清掉重跑" % (d_total, d_ok))
         rc = run_cmd([PY, "-u", "run_round3.py", "precision", "--eps", "8,16,32,64",
                       "--api", "v1,v2"], SCRIPTS, 4 * 3600, "/tmp/r3_D_precision.log")
-        log("D rc=%s, CSV run_id 数=%d" % (rc, csv_variants(dp)))
+        log("D rc=%s, CSV passed 行=%d" % (rc, csv_passed(dp, "state", {"passed"})[0]))
     git_upload(["data/DeepEP_CLOS/round3_precision.csv"],
                "test(DeepEP_CLOS): D阶段EP8-64精度200例结果(R2同口径epr=32)")
     write_state("D_done", d_rows=csv_variants(dp))
@@ -369,13 +385,14 @@ def main():
     # 3. E 异常 E4/E5
     write_state("E_abnormal")
     ep = DATA / "round3_abnormal.csv"
-    if ep.exists() and csv_variants(ep) >= 8:
-        log("E 已达标，跳过")
+    e_ok, e_total = csv_passed(ep, "classification", {"passed", "defect_suspected"})
+    if e_ok >= 8:                         # 8 组全部 classification 合格
+        log("E 已达标（%d 行合格），跳过" % e_ok)
     else:
         rc = run_cmd([PY, "-u", "run_round3.py", "abnormal", "--eps", "8,16",
-                      "--api", "v1,v2", "--scenarios", "E4,E5"],
+                      "--api", "v1,v2", "--scenarios", "E4,E5", "--jobs", "1"],
                      SCRIPTS, 2 * 3600, "/tmp/r3_E_abnormal.log")
-        log("E rc=%s, CSV 行数=%d" % (rc, csv_variants(ep)))
+        log("E rc=%s, CSV 合格行=%d" % (rc, csv_passed(ep, "classification", {"passed", "defect_suspected"})[0]))
     git_upload(["data/DeepEP_CLOS/round3_abnormal.csv"],
                "test(DeepEP_CLOS): E阶段E4/E5异常严格重测结果")
     write_state("E_done", e_rows=csv_variants(ep))

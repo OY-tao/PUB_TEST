@@ -1,5 +1,9 @@
 {
-  "phase": "compare_done",
-  "ts": "2026-11-29 07:01:39",
-  "compare_rows": 0
+  "phase": "D_E_rerun_in_progress",
+  "ts": "2026-11-29 07:36:55",
+  "note": "编排器 07:02 误报 all_done(实际 D 300行全 failed_runtime / E 6/8 failed)。根因: 精度补丁 REPO=parents[2]部署到STAGE算成/ 致 git_identity崩; E master-port按ep复用致并发抢占; E --jobs=4 并发抢同组NPU卡。已修 REPO注入/独立端口/串行/波次异常隔离/收尾不吞SystemExit, 单case与串行smoke验证 passed, 现全量重跑 D(200例x2API)+E(8组)",
+  "waste_backup": [
+    "/tmp/r3_D_waste_300rows.csv",
+    "/tmp/r3_E_waste_8rows.csv"
+  ]
 }
