@@ -326,6 +326,20 @@ def precision_cases(eps, epr_tiers=("main",)):
             for c in gpc.build(spec, ep):
                 p = dict(c.params)
                 tag = c.tag
+                # PR#37 wheel 约束（与 r3_c_ep128/prepare_plan.py 同口径）：
+                #  * --aiv choices=range(2,65,2) 且 Config 要求 num_aiv 为
+                #    0(默认) 或「偶数且 >=8」，spec C 组 aiv=2 会抛
+                #    "communication num_aiv must be at least 8" → 折成 8。
+                #  * route-mode=local_group 要求 route-group-size 整除 EP、且
+                #    至少 2 组（g is None / g==world 都报
+                #    "group workloads require route-group-size..."）→ ep//2。
+                # 否则 D 阶段这 4 个 spec case × 4EP × 2API = 32 例确定性失败。
+                av = int(p.get("aiv", 32))
+                if 0 < av < 8:
+                    p["aiv"] = 8
+                if str(p.get("route-mode", "uniform")) == "local_group" \
+                        and not p.get("route-group-size"):
+                    p["route-group-size"] = ep // 2
                 if cap is not None:
                     epr = min(int(p.get("experts-per-rank", 32)), cap)
                     p["experts-per-rank"] = epr
@@ -911,6 +925,8 @@ def stage_precision(args):
     cases = precision_cases(args.eps, args.epr_tiers)
     if args.only_ep:
         cases = [c for c in cases if c["ep"] in args.only_ep]
+    if args.only_idx:
+        cases = [c for c in cases if c["idx"] in args.only_idx]
     cases = cases[args.start:]
     if args.limit:
         cases = cases[:args.limit]
@@ -1226,6 +1242,8 @@ def main():
     ap.add_argument("--supp", action="store_true",
                     help="补测模式：EP4/EP64 用空闲节点(.6/.8/.9/.10/.11)，避开 .4/.5 与 .7，结果写 round3_perf_supp.csv")
     ap.add_argument("--only-ep", default="", help="只跑指定 EP，如 64")
+    ap.add_argument("--only-idx", default="",
+                    help="精度阶段只跑指定 case idx（逗号分隔，补跑失败用例用，如 33,34,43,44）")
     ap.add_argument("--api", default="v2", help="精度/异常阶段的 API，如 v2 或 v1,v2")
     ap.add_argument("--scenarios", default="E4,E5", help="异常场景，默认 E4,E5")
     ap.add_argument("--epr-tiers", default="main",
@@ -1254,6 +1272,7 @@ def main():
 
     args.eps = parse_eps(args.eps)
     args.only_ep = parse_eps(args.only_ep) if args.only_ep else []
+    args.only_idx = parse_eps(args.only_idx) if args.only_idx else []
     args.api = [x for x in args.api.replace(" ", "").split(",") if x]
     args.scenarios = [x for x in args.scenarios.replace(" ", "").split(",") if x]
     args.epr_tiers = tuple(x for x in args.epr_tiers.replace(" ", "").split(",") if x)
