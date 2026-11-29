@@ -1,9 +1,18 @@
 {
-  "phase": "D_E_rerun_in_progress",
-  "ts": "2026-11-29 07:36:55",
-  "note": "编排器 07:02 误报 all_done(实际 D 300行全 failed_runtime / E 6/8 failed)。根因: 精度补丁 REPO=parents[2]部署到STAGE算成/ 致 git_identity崩; E master-port按ep复用致并发抢占; E --jobs=4 并发抢同组NPU卡。已修 REPO注入/独立端口/串行/波次异常隔离/收尾不吞SystemExit, 单case与串行smoke验证 passed, 现全量重跑 D(200例x2API)+E(8组)",
+  "phase": "all_done",
+  "ts": "2026-11-29 10:22:01",
+  "verified": {
+    "C": "400/400 passed (ranks_ok=128)",
+    "R3_retest": "54 run_id / 216 行",
+    "D": "400/400 passed (EP8/16/32/64 各100, v1/v2 各200, ranks全满)",
+    "E": "8/8 passed (E4/E5, EP8/16, rc全0)",
+    "reuse": "36 variant / 144 行",
+    "compare": "144 行, pct 全有值"
+  },
+  "note": "编排器 07:02 首轮误报 all_done(D 300行全 failed_runtime / E 6/8 failed)。已定位修复: 精度补丁 REPO=parents[2]部署STAGE算成/致git_identity崩; E master-port按ep复用致并发抢占; E --jobs=4 并发抢同组NPU卡; D spec 的 aiv=2非法/ local_group缺route-group-size致32例失败。全量重跑+only-idx补跑后 D/E 全部通过。代码口径维持 0d1eca2",
   "waste_backup": [
     "/tmp/r3_D_waste_300rows.csv",
-    "/tmp/r3_E_waste_8rows.csv"
+    "/tmp/r3_E_waste_8rows.csv",
+    "/tmp/r3_D_368passed_32failed.csv"
   ]
 }
