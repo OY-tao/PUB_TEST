@@ -27,3 +27,15 @@ ep64_t816k_h2816_6144_7168_alv32_52bdfb7_20261130_b2281809/combine_bandwidth.csv
 —— 以下为 2026-11-30 10:06 用户补充，上面原文未改动 ——
 
 C:\Users\OY\Desktop\AITest\DeepEP_CLOS_Test.txt 根据这个写R4 任务
+
+—— 以下为 2026-11-30 10:22 用户补充，上面内容未改动 ——
+
+R4加个任务，/data2/deepep_ep64_notify_2021127_2012/deepep_ep128_full_matrix_20261128_073617/
+ep64_t816k_h2816_6144_7168_alv32_52bdfb7_20261130_b2281809/combine_bandwidth.csv这个文件相关数据传到pubtest
+
+落地口径（写入 R4原始数据入库_20261130.md）：
+- 原始 CSV 原样入库，存 round4_raw/combine_bandwidth_<sha256前8位>.csv，不改字节、不转换行、不重排。
+- 伴生 round4_raw/combine_bandwidth_manifest.json 记 sha256 / 行数 / 列名 / 复算残差 / 缺列。
+- 入库脚本 scripts/r4_ingest.py（支持本地文件与 --ssh 直取两种方式），缺列一律标「未提供」，不用推断填数。
+- 数据到手前，R4环境配置核查 §A4/§A6 保持「待填」。
+
