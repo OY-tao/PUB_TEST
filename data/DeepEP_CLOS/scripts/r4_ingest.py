@@ -56,6 +56,9 @@ CONFIG_KEYS = {
     "wqe_fast": ["combine_wqe_fast", "wqe_fast"],
     "self_copy": ["self_copy", "combine_self_copy"],
     "huge_pages": ["huge_pages", "use_1g_huge_pages"],
+    # 2026-11-30 追加：expand 是我们与 1128/基线之间唯一没控制住的变量
+    # （1128 的 rank_sweep.py 明写 do_expand=False，我方 R3 bench 是 expand=1）
+    "expand": ["expand", "do_expand", "expanded"],
     "notify_us": ["notify_mean_us", "notify_us", "notify_p50_us"],
     "reduce_us": ["reduce_mean_us", "reduce_us"],
     "comm_us": ["comm_mean_us", "comm_us", "comm_kernel_us"],
@@ -218,7 +221,7 @@ def main(argv=None):
     print("| 参数 | 结论 | 证据（列名） |")
     print("|---|---|---|")
     for key in ("num_sms", "reduce_sms", "fused_layout_notify", "payload_max_rows",
-                "wqe_fast", "self_copy", "huge_pages", "notify_us", "reduce_us"):
+                "wqe_fast", "self_copy", "huge_pages", "expand", "notify_us", "reduce_us"):
         col = found.get(key)
         if col is None:
             print("| %s | **未提供** | — |" % key)
@@ -227,6 +230,19 @@ def main(argv=None):
         show = ",".join(vals[:6]) + ("…" if len(vals) > 6 else "")
         print("| %s | `%s` | `%s` |" % (key, show, col))
     print("-" * 78)
+    # expand 单独提示：决定与 1128/基线是否同布局
+    exp_col = found.get("expand")
+    if exp_col:
+        exp_vals = {(r.get(exp_col) or "").strip() for r in rows}
+        report["expand_values"] = sorted(exp_vals)
+        if exp_vals <= {"1", "true", "True"}:
+            report["warnings"].append(
+                "本批 expand=1；1128 的 rank_sweep.py 是 do_expand=False（expand=0）"
+                "⇒ 与 1128/基线的对比混入了布局变量，归因需打折扣")
+        elif exp_vals <= {"0", "false", "False"}:
+            report["warnings"].append("本批 expand=0（rank 去重布局），与 R3/1125/基线不是同一布局")
+    else:
+        report["warnings"].append("无 expand 列 ⇒ 无法确认布局，与 1128（do_expand=False）可能不同源")
     if report["warnings"]:
         print("⚠ 警告:")
         for w in report["warnings"]:
