@@ -1,0 +1,222 @@
+{
+  "rank_results": 768,
+  "verified": true,
+  "checks": [
+    {
+      "tokens": 8192,
+      "hidden": 2816,
+      "aiv": 32,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 336.95848445695685,
+      "comm_us_mean_maxrank": 1050.9975333333334,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 8192,
+      "hidden": 2816,
+      "aiv": 32,
+      "op": "combine_weighted",
+      "gbps_maxrank": 335.48900087915155,
+      "comm_us_mean_maxrank": 1055.6010333333334,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 8192,
+      "hidden": 2816,
+      "aiv": 64,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 337.388187255359,
+      "comm_us_mean_maxrank": 1049.6589666666666,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 8192,
+      "hidden": 2816,
+      "aiv": 64,
+      "op": "combine_weighted",
+      "gbps_maxrank": 336.13347898317073,
+      "comm_us_mean_maxrank": 1053.5771,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 8192,
+      "hidden": 6144,
+      "aiv": 32,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 348.08822873539947,
+      "comm_us_mean_maxrank": 2219.7666,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 6144,
+      "aiv": 32,
+      "op": "combine_weighted",
+      "gbps_maxrank": 345.99563390247636,
+      "comm_us_mean_maxrank": 2233.1918333333333,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 6144,
+      "aiv": 64,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 348.4637457497595,
+      "comm_us_mean_maxrank": 2217.3745,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 6144,
+      "aiv": 64,
+      "op": "combine_weighted",
+      "gbps_maxrank": 346.0689586805682,
+      "comm_us_mean_maxrank": 2232.7186666666666,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 7168,
+      "aiv": 32,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 349.3718217659831,
+      "comm_us_mean_maxrank": 2580.2130333333334,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 7168,
+      "aiv": 32,
+      "op": "combine_weighted",
+      "gbps_maxrank": 348.9277869620005,
+      "comm_us_mean_maxrank": 2583.496533333333,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 7168,
+      "aiv": 64,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 349.36944318077616,
+      "comm_us_mean_maxrank": 2580.2306000000003,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 8192,
+      "hidden": 7168,
+      "aiv": 64,
+      "op": "combine_weighted",
+      "gbps_maxrank": 349.1804560000165,
+      "comm_us_mean_maxrank": 2581.6270999999997,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 2816,
+      "aiv": 32,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 346.1040869399303,
+      "comm_us_mean_maxrank": 2046.4520666666665,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 16384,
+      "hidden": 2816,
+      "aiv": 32,
+      "op": "combine_weighted",
+      "gbps_maxrank": 345.57750443702736,
+      "comm_us_mean_maxrank": 2049.5704,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 16384,
+      "hidden": 2816,
+      "aiv": 64,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 346.64821231458,
+      "comm_us_mean_maxrank": 2043.2398,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 16384,
+      "hidden": 2816,
+      "aiv": 64,
+      "op": "combine_weighted",
+      "gbps_maxrank": 345.3466465750713,
+      "comm_us_mean_maxrank": 2050.9404999999997,
+      "payload_rows": 4
+    },
+    {
+      "tokens": 16384,
+      "hidden": 6144,
+      "aiv": 32,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 354.09518406571766,
+      "comm_us_mean_maxrank": 4364.222066666666,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 6144,
+      "aiv": 32,
+      "op": "combine_weighted",
+      "gbps_maxrank": 350.4957024746377,
+      "comm_us_mean_maxrank": 4409.041266666667,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 6144,
+      "aiv": 64,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 354.4224803073651,
+      "comm_us_mean_maxrank": 4360.191866666666,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 6144,
+      "aiv": 64,
+      "op": "combine_weighted",
+      "gbps_maxrank": 350.50106050375325,
+      "comm_us_mean_maxrank": 4408.973866666666,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 7168,
+      "aiv": 32,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 354.4370341924748,
+      "comm_us_mean_maxrank": 5086.681633333333,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 7168,
+      "aiv": 32,
+      "op": "combine_weighted",
+      "gbps_maxrank": 354.0417544648447,
+      "comm_us_mean_maxrank": 5092.3607999999995,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 7168,
+      "aiv": 64,
+      "op": "combine_unweighted",
+      "gbps_maxrank": 354.39201074754135,
+      "comm_us_mean_maxrank": 5087.327866666667,
+      "payload_rows": 2
+    },
+    {
+      "tokens": 16384,
+      "hidden": 7168,
+      "aiv": 64,
+      "op": "combine_weighted",
+      "gbps_maxrank": 353.86195687025855,
+      "comm_us_mean_maxrank": 5094.9482333333335,
+      "payload_rows": 2
+    }
+  ]
+}

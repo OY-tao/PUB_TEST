@@ -1,0 +1,182 @@
+{
+  "collected_at": "2026-11-30T11:14:13.204720",
+  "scope": "三批独立EP64性能重测，不是R4原始combine_bandwidth.csv",
+  "library_commit": "0d1eca219d89f1f5e7120b48f01f1dd3654db4f8",
+  "scripts_base_commit": "19eadebe3529f7af1a04319b5bc20ee545afeaae",
+  "statistics": "各rank bytes/mean(comm_us)/1000，再对64rank带宽求均值；R4同统计对比文件另用mean(bytes)/mean(max_rank(comm_us))",
+  "bandwidth_denominator": "direct_combine_udma_comm_kernel，不含notify/reduce/aggregate",
+  "precision": "skipped",
+  "buffer_lifecycle": "每case独立进程组+Buffer；同case内复用，跨case不复用",
+  "runs": [
+    {
+      "label": "mainbench_expand1",
+      "source_directory": "ep64_combine_mainbench_20261130_094248",
+      "hosts": [
+        "30.104.128.6",
+        "30.104.128.8",
+        "30.104.128.9",
+        "30.104.128.10"
+      ],
+      "cases": 12,
+      "summary_rows": 24,
+      "per_rank_rows": 1536,
+      "expand": 1,
+      "fused_layout_notify": false,
+      "combine_notify": true,
+      "reduce_num_sms": "inherits per-case AIV32/64",
+      "library_unchanged": true
+    },
+    {
+      "label": "r64_fused_expand1",
+      "source_directory": "ep64_combine_r64_fused_20261130_101352",
+      "hosts": [
+        "30.104.128.4",
+        "30.104.128.5",
+        "30.104.128.9",
+        "30.104.128.10"
+      ],
+      "cases": 12,
+      "summary_rows": 24,
+      "per_rank_rows": 1536,
+      "expand": 1,
+      "fused_layout_notify": true,
+      "combine_notify": true,
+      "reduce_num_sms": 64,
+      "library_unchanged": true
+    },
+    {
+      "label": "r64_fused_expand0",
+      "source_directory": "ep64_combine_expand0_r64_fused_20261130_104318",
+      "hosts": [
+        "30.104.128.4",
+        "30.104.128.5",
+        "30.104.128.9",
+        "30.104.128.10"
+      ],
+      "cases": 12,
+      "summary_rows": 24,
+      "per_rank_rows": 1536,
+      "expand": 0,
+      "fused_layout_notify": true,
+      "combine_notify": true,
+      "reduce_num_sms": 64,
+      "library_unchanged": true
+    }
+  ],
+  "files": [
+    {
+      "path": "mainbench_expand1/combine_summary.csv",
+      "sha256": "46d6562c8b0a741f3b4b37d469c5f2b476d47c3732a8af87985b7a5a3592786f",
+      "size": 7557,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_mainbench_20261130_094248/combine_summary.csv"
+    },
+    {
+      "path": "mainbench_expand1/status.json",
+      "sha256": "4bc902a2009654249e80fbce2878792aff56ec1b083fe55b13d6764df7e222f3",
+      "size": 1154,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_mainbench_20261130_094248/status.json"
+    },
+    {
+      "path": "mainbench_expand1/library_before.json",
+      "sha256": "fef58592603f48675e7bde0a07896bbd173179631f9806bf8c29c0e27435e230",
+      "size": 19379,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_mainbench_20261130_094248/library_before.json"
+    },
+    {
+      "path": "mainbench_expand1/library_after.json",
+      "sha256": "fef58592603f48675e7bde0a07896bbd173179631f9806bf8c29c0e27435e230",
+      "size": 19379,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_mainbench_20261130_094248/library_after.json"
+    },
+    {
+      "path": "mainbench_expand1/measurement_evidence.json.gz",
+      "sha256": "225c0d49db2e34ec0eba234914aea526e44ff607229016e333df0eb08ab0c64b",
+      "size": 287796,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_mainbench_20261130_094248"
+    },
+    {
+      "path": "r64_fused_expand1/combine_summary.csv",
+      "sha256": "ad0767574bf4bda1b20a09f3efd2069a980cd2f9f91e76bce6963383dd56ba63",
+      "size": 7980,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_r64_fused_20261130_101352/combine_summary.csv"
+    },
+    {
+      "path": "r64_fused_expand1/status.json",
+      "sha256": "156fc2c7b32125b046c27e5034ad43b7e6152da10990bf7c734ffed7003a8e09",
+      "size": 1271,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_r64_fused_20261130_101352/status.json"
+    },
+    {
+      "path": "r64_fused_expand1/library_before.json",
+      "sha256": "03df96df29bdd222c7b498608572d562a029f0c2faf5fe4354701db9d7939200",
+      "size": 19379,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_r64_fused_20261130_101352/library_before.json"
+    },
+    {
+      "path": "r64_fused_expand1/library_after.json",
+      "sha256": "03df96df29bdd222c7b498608572d562a029f0c2faf5fe4354701db9d7939200",
+      "size": 19379,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_r64_fused_20261130_101352/library_after.json"
+    },
+    {
+      "path": "r64_fused_expand1/compare_to_previous.csv",
+      "sha256": "06e5c9e6a770567e9d51ba3e4136e7e6910ba5d6095997cbe352a383500e624d",
+      "size": 10789,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_r64_fused_20261130_101352/compare_to_previous.csv"
+    },
+    {
+      "path": "r64_fused_expand1/measurement_evidence.json.gz",
+      "sha256": "cbcec4074475ae4e0443dcdb8447df42f9603dfc7e1e5743a17b98e806b82a32",
+      "size": 288464,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_r64_fused_20261130_101352"
+    },
+    {
+      "path": "r64_fused_expand0/combine_summary.csv",
+      "sha256": "b524e8fe2b607472a7dc4ea813775fd7f9e1210a65d6225b829b6f5c9fc05520",
+      "size": 8105,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/combine_summary.csv"
+    },
+    {
+      "path": "r64_fused_expand0/status.json",
+      "sha256": "9572a754eed894efb22ab4aaffea6819ef29c553e360cbef9b74d59b4b716811",
+      "size": 1346,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/status.json"
+    },
+    {
+      "path": "r64_fused_expand0/library_before.json",
+      "sha256": "03df96df29bdd222c7b498608572d562a029f0c2faf5fe4354701db9d7939200",
+      "size": 19379,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/library_before.json"
+    },
+    {
+      "path": "r64_fused_expand0/library_after.json",
+      "sha256": "03df96df29bdd222c7b498608572d562a029f0c2faf5fe4354701db9d7939200",
+      "size": 19379,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/library_after.json"
+    },
+    {
+      "path": "r64_fused_expand0/compare_expand0_vs_expand1.csv",
+      "sha256": "840496d9c336a3ee33f69b52a43414151128e08f5aa350b6e842f3dab2e56879",
+      "size": 9241,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/compare_expand0_vs_expand1.csv"
+    },
+    {
+      "path": "r64_fused_expand0/compare_to_R4_same_statistic.csv",
+      "sha256": "aca7b25278dda9b58d9f8637e43e25b6fea23edee0c79a56eb58bc1c1a18bc33",
+      "size": 2850,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/compare_to_R4_same_statistic.csv"
+    },
+    {
+      "path": "r64_fused_expand0/runtime_verified.json",
+      "sha256": "2d5570e16602dc8f753f1a781c1f4554b94353be6f1b6dd6d84823203d3429cf",
+      "size": 5360,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318/runtime_verified.json"
+    },
+    {
+      "path": "r64_fused_expand0/measurement_evidence.json.gz",
+      "sha256": "2252f849260bb8dfa4b575514bc960b8312a937c71cfc2482207ed6897028ad1",
+      "size": 257275,
+      "source": "/taijifs_cqtl31/share304153846/yuantao/ep64_combine_expand0_r64_fused_20261130_104318"
+    }
+  ]
+}

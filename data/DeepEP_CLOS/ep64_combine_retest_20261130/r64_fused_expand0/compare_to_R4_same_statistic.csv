@@ -1,0 +1,13 @@
+tokens,hidden,aiv,op,gbps_maxrank,comm_us_mean_maxrank,payload_rows,R4_gbps_maxrank,delta_vs_R4_pct,note
+8192,2816,32,combine_unweighted,336.95848445695685,1050.9975333333334,4,337.066746,-0.032118725542618076,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+8192,2816,32,combine_weighted,335.48900087915155,1055.6010333333334,4,335.053278,0.13004584875351277,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+8192,6144,32,combine_unweighted,348.08822873539947,2219.7666,2,348.455014,-0.10526043531132734,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+8192,6144,32,combine_weighted,345.99563390247636,2233.1918333333333,2,345.687545,0.08912351831373844,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+8192,7168,32,combine_unweighted,349.3718217659831,2580.2130333333334,2,349.15599,0.06181528375988066,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+8192,7168,32,combine_weighted,348.9277869620005,2583.496533333333,2,348.497813,0.12337924255509947,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+16384,2816,32,combine_unweighted,346.1040869399303,2046.4520666666665,4,346.372232,-0.07741528774445339,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+16384,2816,32,combine_weighted,345.57750443702736,2049.5704,4,344.715434,0.250081763680865,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+16384,6144,32,combine_unweighted,354.09518406571766,4364.222066666666,2,354.005971,0.025201005922492747,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+16384,6144,32,combine_weighted,350.4957024746377,4409.041266666667,2,350.689323,-0.05521141154396503,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+16384,7168,32,combine_unweighted,354.4370341924748,5086.681633333333,2,354.881295,-0.12518574908976232,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10
+16384,7168,32,combine_weighted,354.0417544648447,5092.3607999999995,2,354.038149,0.0010183831473886684,统计已统一为平均bytes/平均maxrankcomm；R4为52bdfb7单Buffer复用/warmup5，本批0d1eca2每case新Buffer/warmup10

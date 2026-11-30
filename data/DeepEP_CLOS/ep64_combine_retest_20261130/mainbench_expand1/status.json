@@ -1,0 +1,39 @@
+{
+  "state": "completed",
+  "library_commit": "0d1eca219d89f1f5e7120b48f01f1dd3654db4f8",
+  "scripts_commit": "19eadebe3529f7af1a04319b5bc20ee545afeaae",
+  "hosts": [
+    "30.104.128.6",
+    "30.104.128.8",
+    "30.104.128.9",
+    "30.104.128.10"
+  ],
+  "precision": "skipped",
+  "operations": [
+    "combine_unweighted",
+    "combine_weighted"
+  ],
+  "completed": [
+    "ep64_combine_mainbench_20261130_094248_c01",
+    "ep64_combine_mainbench_20261130_094248_c02",
+    "ep64_combine_mainbench_20261130_094248_c03",
+    "ep64_combine_mainbench_20261130_094248_c04",
+    "ep64_combine_mainbench_20261130_094248_c05",
+    "ep64_combine_mainbench_20261130_094248_c06",
+    "ep64_combine_mainbench_20261130_094248_c07",
+    "ep64_combine_mainbench_20261130_094248_c08",
+    "ep64_combine_mainbench_20261130_094248_c09",
+    "ep64_combine_mainbench_20261130_094248_c10",
+    "ep64_combine_mainbench_20261130_094248_c11",
+    "ep64_combine_mainbench_20261130_094248_c12"
+  ],
+  "updated": "2026-11-30 10:09:18",
+  "case": 12,
+  "parameters": {
+    "tokens": 16384,
+    "hidden": 7168,
+    "aiv": 64
+  },
+  "library_unchanged": true,
+  "completed_cases": 12
+}
