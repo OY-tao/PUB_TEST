@@ -1,0 +1,29 @@
+第四轮（R4）测试需求原文
+下发时间：2026-11-30 10:06 (GMT+8)
+原文来源：C:\Users\OY\Desktop\AITest\DeepEP_CLOS_Test.txt
+
+—— 以下为原文，未改动 ——
+
+根据如下说明，检测环境配置，将环境及相关数据结果及分析传到pubtest, 只检查分析，不运行
+说明：
+EP64 的 12 组 combine 已测完。 H7168 在两档 token 下的带宽都高于 H6144，最高为 T16384/H7168 的无权 354.88 GB/s/rank。
+
+Token  Hidden  无权 (GB/s/rank)  带权 (GB/s/rank)
+8192  2816  337.07  335.05
+8192  6144  348.46  345.69
+8192  7168  349.16  348.50
+16384  2816  346.37  344.72
+16384  6144  354.01  350.69
+16384  7168  354.88  354.04
+
+每组保留 30 次采样，通信面口波动均低于 1%。带宽只按逐样本最慢 rank 的通信 kernel 耗时计算。独立 notify 仍有长尾。T16384/H2816 带权的 notify P95 为 1.55 ms。
+
+本次在 4. 5. 9. 10 号机运行 52bdfb7, 32 通信核、reduce_sms=64，开启 layout/notify 融合。每个 rank 复用一次 Buffer 初始化。精度检查已跳过。
+带宽、耗时和实际配置 CSV /data2/deepep_ep64_notify_2021127_2012/deepep_ep128_full_matrix_20261128_073617/
+ep64_t816k_h2816_6144_7168_alv32_52bdfb7_20261130_b2281809/combine_bandwidth.csv)
+
+—— 原文结束 ——
+
+—— 以下为 2026-11-30 10:06 用户补充，上面原文未改动 ——
+
+C:\Users\OY\Desktop\AITest\DeepEP_CLOS_Test.txt 根据这个写R4 任务
