@@ -1,0 +1,8 @@
+nodes:
+  - backend: npu
+    task: ['performance_device']
+    devices: [3]
+  - backend: npu
+    task: ['performance_device']
+    bm_file: "all_baseline_unpad_Larges_Perf_reports_2026-12-26-16-04-34.xlsx"
+    devices: [3]
